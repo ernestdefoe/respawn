@@ -17,12 +17,15 @@ export default class RespawnHero extends Component {
     const tagline = ((app.forum.attribute('respawnTagline') as string) || '').trim();
     const eyebrow = ((app.forum.attribute('respawnEyebrow') as string) || '').trim();
     const chipsRaw = ((app.forum.attribute('respawnChips') as string) || '').trim();
-    const chips = chipsRaw
-      ? chipsRaw
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [];
+    // Chips link to tag pages, so they need flarum/tags.
+    const tagsOn = 'flarum-tags' in ((globalThis as any).flarum?.extensions || {});
+    const chips =
+      tagsOn && chipsRaw
+        ? chipsRaw
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
 
     return m('section.RespawnHero', [
       eyebrow ? m('.RespawnHero-eyebrow', eyebrow) : null,

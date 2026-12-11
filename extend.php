@@ -1,8 +1,7 @@
 <?php
 
-use ErnestDefoe\Respawn\Api\ForumStatistics;
+use ErnestDefoe\Respawn\Api\ForumStatisticsFields;
 use Flarum\Api\Resource\ForumResource;
-use Flarum\Api\Schema;
 use Flarum\Extend;
 
 return [
@@ -38,26 +37,5 @@ return [
      * of 0.
      */
     (new Extend\ApiResource(ForumResource::class))
-        ->fields(function () {
-            /** @var ForumStatistics $stats */
-            $stats = resolve(ForumStatistics::class);
-
-            return [
-                Schema\Integer::make('respawnPostCount')
-                    ->nullable()
-                    ->get(fn () => $stats->postCount()),
-
-                Schema\Integer::make('respawnDiscussionCount')
-                    ->nullable()
-                    ->get(fn () => $stats->discussionCount()),
-
-                Schema\Integer::make('respawnMemberCount')
-                    ->nullable()
-                    ->get(fn () => $stats->memberCount()),
-
-                Schema\Integer::make('respawnOnlineCount')
-                    ->nullable()
-                    ->get(fn () => $stats->onlineCount()),
-            ];
-        }),
+        ->fields(ForumStatisticsFields::class),
 ];

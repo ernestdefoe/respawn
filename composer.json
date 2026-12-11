@@ -45,8 +45,14 @@
                 "name": "fa-solid fa-gamepad",
                 "backgroundColor": "#0b0f14",
                 "color": "#2af0ff"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags"
+            ]
         }
+    },
+    "suggest": {
+        "flarum/tags": "The hero's chips link to tag pages."
     },
     "require-dev": {
         "flarum/phpstan": "^2.0",
