@@ -260,11 +260,11 @@ body {
 
   &::before {
     content: '';
-    position: absolute; top: 0; right: 0;
+    position: absolute; top: 0; inset-inline-end: 0;
     width: 28px; height: 28px;
     background: var(--r-bg);
     clip-path: polygon(100% 0, 0 0, 100% 100%);
-    border-left: 1px solid var(--r-line);
+    border-inline-start: 1px solid var(--r-line);
     border-bottom: 1px solid var(--r-line);
   }
 
@@ -292,6 +292,7 @@ body {
       flex: 0 0 80px;
       height: 1px;
       background: linear-gradient(90deg, var(--r-accent), transparent);
+      &:dir(rtl) { background: linear-gradient(270deg, var(--r-accent), transparent); }
     }
   }
 
@@ -315,7 +316,7 @@ body {
       height: 28px;
       background: var(--r-accent);
       vertical-align: -4px;
-      margin-left: 4px;
+      margin-inline-start: 4px;
       animation: respawn-blink 1s steps(2) infinite;
       box-shadow: 0 0 12px var(--r-accent);
     }
@@ -360,7 +361,7 @@ body {
 
     .glyph {
       color: var(--r-accent);
-      margin-right: 6px;
+      margin-inline-end: 6px;
     }
   }
 }
@@ -396,6 +397,7 @@ body {
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, var(--r-line), transparent);
+      &:dir(rtl) { background: linear-gradient(270deg, var(--r-line), transparent); }
     }
   }
 
@@ -424,11 +426,11 @@ body {
 
     &::before {
       content: '';
-      position: absolute; top: 0; right: 0;
+      position: absolute; top: 0; inset-inline-end: 0;
       width: 16px; height: 16px;
       background: var(--r-bg);
       clip-path: polygon(100% 0, 0 0, 100% 100%);
-      border-left: 1px solid var(--r-line);
+      border-inline-start: 1px solid var(--r-line);
       border-bottom: 1px solid var(--r-line);
     }
 
@@ -536,11 +538,11 @@ body {
 
   &::before { /* corner notch — top-right */
     content: '';
-    position: absolute; top: 0; right: 0;
+    position: absolute; top: 0; inset-inline-end: 0;
     width: 14px; height: 14px;
     background: var(--r-bg);
     clip-path: polygon(100% 0, 0 0, 100% 100%);
-    border-left: 1px solid var(--r-line);
+    border-inline-start: 1px solid var(--r-line);
     border-bottom: 1px solid var(--r-line);
   }
 
@@ -607,6 +609,7 @@ body {
     .fill {
       height: 100%;
       background: linear-gradient(90deg, var(--r-accent), var(--r-magenta));
+      &:dir(rtl) { background: linear-gradient(270deg, var(--r-accent), var(--r-magenta)); }
       box-shadow: 0 0 10px var(--r-accent-soft);
       transition: width .4s ease;
     }
@@ -762,7 +765,7 @@ body {
 }
 
 .PostUser-badges {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 // Meta line — number, timestamp, permalink
@@ -778,7 +781,7 @@ body {
     background: var(--r-surface-2);
     border: 1px solid var(--r-line);
     padding: 2px 8px;
-    margin-right: 8px;
+    margin-inline-end: 8px;
     border-radius: 0;
 
     &::before { content: '#'; opacity: 0.6; }
@@ -840,7 +843,7 @@ body {
   }
 
   blockquote {
-    border-left: 3px solid var(--r-accent);
+    border-inline-start: 3px solid var(--r-accent);
     background: var(--r-surface-2);
     padding: 10px 18px;
     margin: 14px 0;
@@ -857,7 +860,7 @@ body {
     margin: 20px 0;
   }
 
-  ul, ol { padding-left: 22px; }
+  ul, ol { padding-inline-start: 22px; }
   li { margin-bottom: 4px; }
 
   table {
@@ -940,7 +943,7 @@ body {
 
     .fa, .fas, .far {
       color: var(--r-magenta);
-      margin-right: 6px;
+      margin-inline-end: 6px;
     }
   }
 }
@@ -958,7 +961,7 @@ body {
 
   .EventPost-icon {
     color: var(--r-accent);
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
 
   .EventPost-info {
@@ -999,7 +1002,7 @@ body {
 
   .Scrubber-bar {
     background: var(--r-surface-2);
-    border-left: 1px solid var(--r-line);
+    border-inline-start: 1px solid var(--r-line);
   }
 
   .Scrubber-handle .Scrubber-bar-after {
